@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SKSSF Pattakkarimbu Unit — ഈത്തപ്പഴ അച്ചാർ ചലഞ്ച്</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+Chettan+2:wght@600;700;800&family=Noto+Sans+Malayalam:wght@500;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.cdnfonts.com/css/cooper-black" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="page-bg"></div>
+
+  <!-- Top Navigation / Header -->
+  <header class="site-header no-print">
+    <div class="container header-inner">
+      <div class="brand-lockup">
+        <span class="skssf-word brand-title">SKSSF</span>
+        <span class="brand-unit">PATTAKKARIMBU UNIT</span>
+      </div>
+      <div class="header-actions">
+        <button type="button" id="openLookupBtn" class="btn btn-ghost-light btn-sm">
+          Find My Receipt
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-layout">
+    <!-- Left Column: Faithful Campaign Showcase (Image 2 details) -->
+    <aside class="campaign-panel no-print" aria-label="Campaign Details">
+      <div class="campaign-card">
+        <div class="campaign-top">
+          <div class="skssf-word campaign-org">SKSSF</div>
+          <div class="campaign-unit">PATTAKKARIMBU UNIT</div>
+          <h1 class="campaign-ml-title" lang="ml">
+            <span class="ml-yellow">ഈത്തപ്പഴ<br />അച്ചാർ</span>
+            <span class="ml-white">ചലഞ്ച്</span>
+          </h1>
+          <p class="campaign-en-sub">Eethappazha Achar Challenge • Homemade Dates Pickle</p>
+        </div>
+
+        <div class="poster-showcase">
+          <img
+            src="/assets/poster.jpg"
+            alt="SKSSF Pattakkarimbu Unit Eethappazha Achar Challenge Poster - 500g ₹200"
+            class="poster-img"
+          />
+          <div class="price-badge" aria-label="500 grams for 200 rupees">
+            <div class="badge-top">500g</div>
+            <div class="badge-bottom">₹200</div>
+          </div>
+        </div>
+
+        <div class="campaign-meta">
+          <div class="booking-window">
+            <span class="booking-pill">booking start</span>
+            <div class="booking-dates">November 28 – December 20</div>
+          </div>
+
+          <div class="contact-block">
+            <div class="contact-label">Helpline &amp; WhatsApp Booking</div>
+            <div class="contact-links">
+              <a href="tel:+918590184335" class="contact-link">
+                <span class="icon-circle" aria-hidden="true">📞</span>
+                <span>+91 85901 84335</span>
+              </a>
+              <a href="tel:+916238708829" class="contact-link">
+                <span class="icon-circle" aria-hidden="true">📞</span>
+                <span>+91 62387 08829</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Right Column: Multi-step Booking -> Payment (Image 1) -> Receipt -->
+    <section class="workflow-panel">
+      <!-- Stepper -->
+      <nav class="stepper no-print" aria-label="Checkout Progress">
+        <div class="step active" data-step="1">
+          <span class="step-num">1</span>
+          <span class="step-text">Order Details</span>
+        </div>
+        <div class="step-line"></div>
+        <div class="step" data-step="2">
+          <span class="step-num">2</span>
+          <span class="step-text">UPI Payment</span>
+        </div>
+        <div class="step-line"></div>
+        <div class="step" data-step="3">
+          <span class="step-num">3</span>
+          <span class="step-text">Receipt</span>
+        </div>
+      </nav>
+
+      <!-- SCREEN 1: Booking Form -->
+      <section id="screen-order" class="card screen active" aria-labelledby="order-heading">
+        <div class="card-header">
+          <div class="badge-inline">Booking Open: Nov 28 – Dec 20</div>
+          <h2 id="order-heading">Book Your <span class="skssf-word">SKSSF</span> Achar Pack</h2>
+          <p class="muted">Rich homemade Dates Pickle (500g pack) at ₹200 per pack.</p>
+        </div>
+
+        <form id="orderForm" class="form-stack" novalidate>
+          <div class="pack-summary-box">
+            <div class="pack-info">
+              <strong>ഈത്തപ്പഴ അച്ചാർ (Dates Pickle)</strong>
+              <span>500g Pack • ₹200 / pack</span>
+            </div>
+            <div class="qty-control" aria-label="Quantity selector">
+              <button type="button" id="qtyDecBtn" class="qty-btn" aria-label="Decrease quantity">−</button>
+              <input id="quantityInput" name="quantity" type="number" min="1" max="100" value="1" readonly aria-label="Quantity" />
+              <button type="button" id="qtyIncBtn" class="qty-btn" aria-label="Increase quantity">+</button>
+            </div>
+          </div>
+
+          <div class="quick-qty-row" role="group" aria-label="Quick quantity presets">
+            <span class="quick-label">Quick select:</span>
+            <button type="button" class="chip-btn" data-qty="1">1 Pack (₹200)</button>
+            <button type="button" class="chip-btn" data-qty="2">2 Packs (₹400)</button>
+            <button type="button" class="chip-btn" data-qty="5">5 Packs (₹1,000)</button>
+          </div>
+
+          <div class="field">
+            <label for="customerName">Full Name <span class="req">*</span></label>
+            <input id="customerName" name="customerName" type="text" placeholder="Enter your full name" required maxlength="80" autocomplete="name" />
+          </div>
+
+          <div class="field">
+            <label for="phoneInput">Mobile / WhatsApp Number <span class="req">*</span></label>
+            <input id="phoneInput" name="phone" type="tel" placeholder="10-digit mobile number (e.g. 9876543210)" required maxlength="15" autocomplete="tel" />
+          </div>
+
+          <div class="field">
+            <label for="locationInput">Place / Ward / Delivery Note <span class="opt">(Optional)</span></label>
+            <input id="locationInput" name="location" type="text" placeholder="e.g. Pattakkarimbu, Ward 4 / Pickup" maxlength="140" />
+          </div>
+
+          <div id="orderError" class="alert-error" role="alert" hidden></div>
+
+          <div class="total-bar">
+            <div>
+              <span class="total-label">Total Payable</span>
+              <div class="total-sub" id="totalBreakdown">1 × ₹200 (500g)</div>
+            </div>
+            <div class="total-amount" id="totalAmountDisplay">₹200</div>
+          </div>
+
+          <button type="submit" id="proceedPaymentBtn" class="btn btn-primary btn-lg btn-block">
+            Proceed to Payment (₹200) →
+          </button>
+        </form>
+      </section>
+
+      <!-- SCREEN 2: Payment Screen (using Image 1) -->
+      <section id="screen-payment" class="card screen" aria-labelledby="payment-heading" hidden>
+        <div class="card-header">
+          <button type="button" id="backToOrderBtn" class="btn-back">← Edit Order</button>
+          <h2 id="payment-heading">Complete UPI Payment</h2>
+          <p class="muted">Scan the QR code below or pay directly with any UPI app.</p>
+        </div>
+
+        <div class="order-mini-summary" id="paymentOrderSummary"></div>
+
+        <div class="upi-payment-box">
+          <div class="qr-card-frame">
+            <img
+              src="/assets/upi-qr.jpg"
+              alt="Google Pay UPI QR Code for SUHAIL BIN SIDHIQ - suhailbinsidhique-1@oksbi"
+              class="upi-qr-image"
+            />
+          </div>
+
+          <div class="upi-details-panel">
+            <div class="upi-payee-badge">Official Collection Account</div>
+            <div class="upi-payee-name">SUHAIL BIN SIDHIQ</div>
+            <div class="upi-id-row">
+              <code id="upiIdText">suhailbinsidhique-1@oksbi</code>
+              <button type="button" id="copyUpiBtn" class="btn btn-outline btn-xs">Copy UPI ID</button>
+            </div>
+            <div class="upi-amount-pill">
+              Amount to Pay: <strong id="payAmountText">₹200</strong>
+            </div>
+
+            <div class="upi-action-buttons">
+              <a id="upiDeepLinkBtn" href="#" class="btn btn-upi btn-block">
+                Pay ₹200 via UPI App
+              </a>
+              <a href="/assets/upi-qr.jpg" download="SKSSF-SUHAIL-UPI-QR.jpg" class="btn btn-outline btn-block">
+                Download QR Code
+              </a>
+            </div>
+            <p class="upi-hint">
+              Works with Google Pay, PhonePe, Paytm, BHIM &amp; all bank UPI apps.
+            </p>
+          </div>
+        </div>
+
+        <form id="confirmPaymentForm" class="confirm-box" novalidate>
+          <h3>Confirm Your Payment to Get Receipt</h3>
+          <div class="field">
+            <label for="utrInput">UPI Transaction ID / UTR Number <span class="opt">(Recommended)</span></label>
+            <input id="utrInput" name="utr" type="text" placeholder="Enter 12-digit UTR / Ref No. (e.g. 432198765432)" maxlength="32" />
+            <small class="field-help">Find this in your GPay / PhonePe / Paytm payment history after paying.</small>
+          </div>
+
+          <label class="checkbox-row">
+            <input type="checkbox" id="paidConfirmCheck" required />
+            <span>I have completed the UPI payment of <strong id="confirmCheckAmount">₹200</strong> to <strong>SUHAIL BIN SIDHIQ</strong>.</span>
+          </label>
+
+          <div id="paymentError" class="alert-error" role="alert" hidden></div>
+
+          <button type="submit" id="confirmPaymentBtn" class="btn btn-primary btn-lg btn-block">
+            Confirm Payment &amp; Generate Receipt ✓
+          </button>
+        </form>
+      </section>
+
+      <!-- SCREEN 3: Official Payment Receipt -->
+      <section id="screen-receipt" class="screen" aria-labelledby="receipt-heading" hidden>
+        <div class="receipt-banner no-print">
+          <div class="success-icon" aria-hidden="true">✓</div>
+          <div>
+            <h2 id="receipt-heading">Payment Confirmed!</h2>
+            <p>Your booking with <span class="skssf-word">SKSSF</span> Pattakkarimbu Unit is confirmed. Save or share your receipt below.</p>
+          </div>
+        </div>
+
+        <article id="receiptCard" class="receipt-paper" aria-label="Payment Receipt">
+          <div class="receipt-header">
+            <div class="receipt-brand">
+              <span class="skssf-word receipt-skssf">SKSSF</span>
+              <span class="receipt-unit">PATTAKKARIMBU UNIT</span>
+            </div>
+            <div class="paid-stamp">PAID</div>
+          </div>
+
+          <div class="receipt-campaign-strip">
+            <span class="ml-title" lang="ml">ഈത്തപ്പഴ അച്ചാർ ചലഞ്ച്</span>
+            <span class="receipt-doc-label">OFFICIAL PAYMENT RECEIPT</span>
+          </div>
+
+          <div class="receipt-meta-grid">
+            <div>
+              <span class="meta-k">Receipt No.</span>
+              <strong class="meta-v" id="rcptNumber">—</strong>
+            </div>
+            <div>
+              <span class="meta-k">Order ID</span>
+              <strong class="meta-v" id="rcptOrderId">—</strong>
+            </div>
+            <div>
+              <span class="meta-k">Date &amp; Time</span>
+              <strong class="meta-v" id="rcptDate">—</strong>
+            </div>
+            <div>
+              <span class="meta-k">Payment Mode</span>
+              <strong class="meta-v">UPI (QR / App)</strong>
+            </div>
+          </div>
+
+          <div class="receipt-divider"></div>
+
+          <div class="receipt-customer">
+            <div class="row">
+              <span>Customer Name</span>
+              <strong id="rcptCustomer">—</strong>
+            </div>
+            <div class="row">
+              <span>Mobile Number</span>
+              <strong id="rcptPhone">—</strong>
+            </div>
+            <div class="row" id="rcptLocationRow">
+              <span>Place / Note</span>
+              <strong id="rcptLocation">—</strong>
+            </div>
+          </div>
+
+          <table class="receipt-table">
+            <thead>
+              <tr>
+                <th>Item</th>
+                <th>Qty</th>
+                <th>Rate</th>
+                <th class="num">Amount</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>
+                  <strong>Dates Pickle (<span lang="ml">ഈത്തപ്പഴ അച്ചാർ</span>)</strong>
+                  <div class="sub">500g Pack</div>
+                </td>
+                <td id="rcptQty">1</td>
+                <td>₹200</td>
+                <td class="num" id="rcptSubtotal">₹200</td>
+              </tr>
+            </tbody>
+            <tfoot>
+              <tr>
+                <td colspan="3">Total Paid</td>
+                <td class="num total-cell" id="rcptTotal">₹200</td>
+              </tr>
+            </tfoot>
+          </table>
+
+          <div class="receipt-upi-info">
+            <div><span>Paid To:</span> <strong>SUHAIL BIN SIDHIQ</strong> (<code>suhailbinsidhique-1@oksbi</code>)</div>
+            <div><span>UPI Ref / UTR:</span> <strong id="rcptUtr">—</strong></div>
+          </div>
+
+          <div class="receipt-footer">
+            <div>Thank you for supporting <span class="skssf-word">SKSSF</span> Pattakkarimbu Unit!</div>
+            <div class="receipt-helpline">Helpline: +91 85901 84335 • +91 62387 08829</div>
+          </div>
+        </article>
+
+        <div class="receipt-actions no-print">
+          <button type="button" id="downloadPngBtn" class="btn btn-primary">
+            ⬇ Download Receipt (PNG)
+          </button>
+          <button type="button" id="printReceiptBtn" class="btn btn-outline">
+            🖨 Print / Save PDF
+          </button>
+          <a id="whatsappShareBtn" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp">
+            💬 Send on WhatsApp
+          </a>
+          <button type="button" id="newOrderBtn" class="btn btn-ghost">
+            + Book Another Order
+          </button>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <!-- Lookup Modal -->
+  <div id="lookupModal" class="modal-backdrop no-print" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="lookupTitle">
+      <div class="modal-header">
+        <h3 id="lookupTitle">Find Your Receipt</h3>
+        <button type="button" id="closeLookupBtn" class="modal-close" aria-label="Close">✕</button>
+      </div>
+      <form id="lookupForm" class="lookup-form">
+        <input id="lookupPhoneInput" type="tel" placeholder="Enter your 10-digit mobile number" maxlength="15" required />
+        <button type="submit" class="btn btn-primary">Search</button>
+      </form>
+      <div id="lookupResults" class="lookup-results">
+        <p class="muted">Enter the mobile number used during booking to view past paid receipts.</p>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast no-print" role="status" aria-live="polite" hidden></div>
+
+  <script src="/receipt.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>
